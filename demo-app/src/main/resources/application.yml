@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: demo-app
+  http:
+    clients:
+      connect-timeout: 3s
+      read-timeout: 5s
+
+httpbin:
+  base-url: https://httpbin.org

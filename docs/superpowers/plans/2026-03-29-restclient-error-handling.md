@@ -6,7 +6,25 @@
 
 **Architecture:** Feature-Slice approach — foundation layer first (exceptions, config, handler), then each endpoint implemented end-to-end with its tests. All HTTP errors from external API calls are caught by a centralized `defaultStatusHandler`, converted to custom exceptions, and mapped to RFC 7807 ProblemDetail JSON by a `@RestControllerAdvice` handler.
 
-**Tech Stack:** Java 25, Spring Boot 4.0.5, Spring Framework 7 (`@EnableResilientMethods`, `@Retryable`), Maven, JUnit 5, MockRestServiceServer
+**Tech Stack:** Java 25.0.1-tem (Eclipse Temurin via SDKMAN, configured in `.sdkmanrc`), Spring Boot 4.0.5, Spring Framework 7 (`@EnableResilientMethods`, `@Retryable`), Maven, JUnit 5, MockRestServiceServer
+
+---
+
+## Prerequisites: Java Version (CRITICAL)
+
+This project **requires Java 25.0.1-tem** (Eclipse Temurin). Before ANY compilation or verification step, ensure the correct Java version is active.
+
+**Claude Code configuration:** The file `.claude/settings.json` sets `JAVA_HOME` and `PATH` to point to `/Users/sefacihangir/.sdkman/candidates/java/25.0.1-tem`. This ensures all `./mvnw` commands run with Java 25.
+
+**SDKMAN configuration:** The file `.sdkmanrc` contains `java=25.0.1-tem`. Run `sdk env` in the project root to activate.
+
+**Verification command (run before every compile/test step):**
+```bash
+export JAVA_HOME=/Users/sefacihangir/.sdkman/candidates/java/25.0.1-tem && export PATH="$JAVA_HOME/bin:$PATH" && java -version 2>&1 | head -1
+# Expected: openjdk version "25.0.1" ...
+```
+
+> **⚠️ IMPORTANT:** If `java -version` does not show `25.0.1`, do NOT proceed with compilation. Fix the Java version first by running the export commands above or `sdk use java 25.0.1-tem`.
 
 ---
 
@@ -37,7 +55,7 @@
 - Create: `demo-app/src/main/java/org/phoenix/demoapp/exception/UnauthorizedException.java`
 - Create: `demo-app/src/main/java/org/phoenix/demoapp/exception/RateLimitException.java`
 
-- [ ] **Step 1: Create `ApiException.java`**
+- [x] **Step 1: Create `ApiException.java`**
 
 ```java
 package org.phoenix.demoapp.exception;
@@ -57,7 +75,7 @@ public class ApiException extends RuntimeException {
 }
 ```
 
-- [ ] **Step 2: Create `NotFoundException.java`**
+- [x] **Step 2: Create `NotFoundException.java`**
 
 ```java
 package org.phoenix.demoapp.exception;
@@ -70,7 +88,7 @@ public class NotFoundException extends ApiException {
 }
 ```
 
-- [ ] **Step 3: Create `UnauthorizedException.java`**
+- [x] **Step 3: Create `UnauthorizedException.java`**
 
 ```java
 package org.phoenix.demoapp.exception;
@@ -83,7 +101,7 @@ public class UnauthorizedException extends ApiException {
 }
 ```
 
-- [ ] **Step 4: Create `RateLimitException.java`**
+- [x] **Step 4: Create `RateLimitException.java`**
 
 ```java
 package org.phoenix.demoapp.exception;
@@ -96,12 +114,12 @@ public class RateLimitException extends ApiException {
 }
 ```
 
-- [ ] **Step 5: Verify compilation**
+- [x] **Step 5: Verify compilation**
 
 Run: `cd demo-app && ./mvnw compile -q`
 Expected: BUILD SUCCESS (no errors)
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 cd demo-app && git add src/main/java/org/phoenix/demoapp/exception/

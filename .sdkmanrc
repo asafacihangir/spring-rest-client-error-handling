@@ -1,0 +1,2 @@
+# Enable auto-env to switch automatically: sdk config (set sdkman_auto_env=true)
+java=25.0.1-tem

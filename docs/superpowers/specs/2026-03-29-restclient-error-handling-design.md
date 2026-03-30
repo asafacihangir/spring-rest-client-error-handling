@@ -8,7 +8,7 @@
 
 ## 1. Overview
 
-Spring Boot 4.0.5 + Java 25 uzerinde RestClient ile dis API (httpbin.org) cagirilari yapan, HTTP hatalarini RFC 7807 ProblemDetail formatinda donduren, retry mekanizmasi iceren bir referans proje.
+Spring Boot 4.0.5 + Java 25.0.1-tem (Eclipse Temurin, SDKMAN ile yonetilen — `.sdkmanrc` dosyasinda tanimli) uzerinde RestClient ile dis API (httpbin.org) cagirilari yapan, HTTP hatalarini RFC 7807 ProblemDetail formatinda donduren, retry mekanizmasi iceren bir referans proje.
 
 **Hedef:** Naive error handling'den production-quality pattern'lara kadar tum yolculugu gosteren, calisir bir codebase.
 
@@ -197,7 +197,7 @@ demo-app/
 
 | Oge | Deger |
 |-----|-------|
-| Java | 25 |
+| Java | 25.0.1-tem (Eclipse Temurin via SDKMAN — `.sdkmanrc`) |
 | Spring Boot | 4.0.5 |
 | Spring Framework | 7.x |
 | Build Tool | Maven (wrapper ile) |
@@ -210,6 +210,7 @@ demo-app/
 - httpbin.org runtime'da erisilebilir olmalidir
 - Kimlik dogrulama yok — tum endpoint'ler acik
 - Egitim projesi — production deployment konfigurasyonu yok
+- **Java versiyonu `.sdkmanrc` ile kontrol edilir (`java=25.0.1-tem`).** Claude Code icin `.claude/settings.json` dosyasinda `JAVA_HOME` ve `PATH` ayarlanmistir — tum `./mvnw` komutlari otomatik olarak Java 25.0.1-tem ile calisir. Derleme veya test adimlarinda Java versiyonu dogrulanmalidir.
 
 ---
 
@@ -244,7 +245,7 @@ demo-app/
 | FR-12 | 2.1 (UnauthorizedException, RateLimitException) |
 | NFR-01 | 2.2 (generic mesajlar) + Slice 2 test'leri |
 | NFR-02 | 2.2 (ProblemDetail) + test'ler |
-| NFR-03 | 6 (Java 25, Spring Boot 4.0.4) |
+| NFR-03 | 6 (Java 25.0.1-tem via SDKMAN, Spring Boot 4.0.5) |
 | NFR-04 | contextLoads() testi |
 | NFR-05 | 5 (dosya yapisi — ayri paketler) |
 | NFR-06 | pom.xml + mvnw |
